@@ -1,0 +1,5 @@
+Node.js >= 22.13.0
+pnpm >= 10.0.0
+Windows 10 veya Windows 11
+Güncel Chrome, Edge, Firefox veya Zen Browser
+İlk paket kurulumu için internet bağlantısı

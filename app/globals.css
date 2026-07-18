@@ -1,0 +1,777 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Open Sans Local";
+  src: url("/open-sans-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Font Awesome Light Local";
+  src: url("/fontawesome-light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+}
+
+:root {
+  --shell: rgb(30, 42, 56);
+  --shell-soft: rgb(45, 59, 74);
+  --gold: rgb(201, 168, 106);
+  --page: rgb(244, 247, 251);
+  --line: rgb(222, 226, 230);
+  --soft-line: rgb(230, 233, 237);
+  --course: rgb(238, 241, 244);
+  --text: rgb(31, 35, 39);
+  --sidebar-width: 250px;
+  --topbar-height: 60px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Open Sans Local", "Open Sans", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip: rect(0 0 0 0);
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--page);
+}
+
+.topbar {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  height: var(--topbar-height);
+  padding: 0 18px;
+  background: var(--shell);
+  border-bottom: 3px solid var(--gold);
+}
+
+.menu-button {
+  display: grid;
+  gap: 4px;
+  width: 22px;
+  height: 28px;
+  margin-right: 20px;
+  padding: 6px 1px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.university-name {
+  color: rgb(248, 249, 250);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.top-semester {
+  min-width: 112px;
+  margin-left: 10px;
+  padding: 4px 9px;
+  color: rgb(245, 246, 247);
+  font-size: 12px;
+  line-height: 15px;
+  text-align: center;
+  border: 1px solid rgba(201, 168, 106, 0.55);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(201, 168, 106, 0.08);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: rgb(241, 244, 247);
+}
+
+.top-action-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  font-size: 17px;
+  background: rgba(63, 78, 94, 0.65);
+  border-radius: 9px;
+}
+
+.announcement-icon {
+  position: relative;
+}
+
+.notification-count {
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
+  min-width: 16px;
+  height: 16px;
+  margin: -4px 0 0 -15px;
+  padding: 0 4px;
+  color: rgb(255, 255, 255);
+  font-size: 9px;
+  line-height: 16px;
+  text-align: center;
+  background: rgb(224, 72, 60);
+  border-radius: 9px;
+}
+
+.profile-chip {
+  display: flex;
+  align-items: center;
+  min-width: 250px;
+  height: 36px;
+  margin-left: 1px;
+  padding: 3px 12px 3px 4px;
+  background: rgba(57, 70, 84, 0.95);
+  border: 1px solid rgba(201, 168, 106, 0.55);
+  border-radius: 19px;
+}
+
+.profile-chip img {
+  width: 30px;
+  height: 30px;
+  margin-right: 9px;
+  object-fit: cover;
+  object-position: center 18%;
+  background: rgb(255, 255, 255);
+  border: 2px solid rgba(201, 168, 106, 0.75);
+  border-radius: 50%;
+}
+
+.user-name {
+  color: rgb(245, 246, 247);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.fa-light {
+  font-family: "Font Awesome Light Local";
+  font-style: normal;
+  font-weight: 300;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 40;
+  top: var(--topbar-height);
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  padding-bottom: 30px;
+  overflow: hidden auto;
+  background: var(--shell);
+  border-right: 2px solid rgba(201, 168, 106, 0.9);
+  transition: width 180ms ease;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(133, 141, 150) transparent;
+}
+
+.university-logo {
+  display: block;
+  width: 66px;
+  height: 66px;
+  margin: 15px auto 10px;
+  object-fit: contain;
+}
+
+.system-title {
+  display: grid;
+  place-items: center;
+  width: 216px;
+  height: 32px;
+  margin: 0 auto 15px;
+  color: rgb(245, 246, 247);
+  font-size: 12px;
+  text-align: center;
+  border: 1px solid rgba(201, 168, 106, 0.55);
+  border-radius: 6px;
+}
+
+.menu-search {
+  display: block;
+  width: 221px;
+  margin: 0 auto 19px;
+}
+
+.menu-search input {
+  width: 100%;
+  height: 35px;
+  padding: 0 9px;
+  color: rgb(232, 235, 238);
+  font-size: 13px;
+  background: rgb(48, 62, 77);
+  border: 1px solid rgba(201, 168, 106, 0.45);
+  border-radius: 10px;
+  outline: none;
+}
+
+.menu-search input::placeholder {
+  color: rgb(179, 184, 191);
+  opacity: 1;
+}
+
+.menu-search input:focus {
+  border-color: var(--gold);
+}
+
+.sidebar nav {
+  display: block;
+  padding: 0 6px 18px;
+}
+
+.menu-group-title {
+  margin: 0 10px 8px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.academic-title {
+  margin-top: 9px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  color: rgb(185, 191, 199);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: default;
+}
+
+.sidebar-item .fa-light {
+  width: 21px;
+  font-size: 16px;
+  text-align: left;
+}
+
+.menu-label {
+  margin-left: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.menu-chevron {
+  margin-left: auto;
+  padding-right: 3px;
+  font-size: 16px;
+}
+
+.submenu {
+  display: grid;
+  gap: 0;
+}
+
+.submenu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0 13px 0 15px;
+  color: rgb(185, 191, 199);
+  font-size: 13px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  cursor: default;
+}
+
+.submenu-square {
+  width: 9px;
+  height: 9px;
+  margin-right: 15px;
+  border: 1px solid rgb(167, 175, 184);
+  border-radius: 2px;
+}
+
+.submenu-item.active {
+  color: rgb(244, 246, 248);
+  background: rgba(201, 168, 106, 0.18);
+  border-left-color: rgb(111, 198, 240);
+  box-shadow: inset 0 0 0 1px rgba(201, 168, 106, 0.35);
+}
+
+.content {
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  padding-top: var(--topbar-height);
+  padding-bottom: 30px;
+  background: rgb(255, 255, 255);
+  transition: margin-left 180ms ease;
+}
+
+.collapsed .sidebar {
+  width: 52px;
+}
+
+.collapsed .content {
+  margin-left: 52px;
+}
+
+.collapsed .university-logo {
+  width: 40px;
+  height: 40px;
+  margin-top: 10px;
+}
+
+.collapsed .system-title,
+.collapsed .menu-search,
+.collapsed .menu-group-title,
+.collapsed .menu-label,
+.collapsed .menu-chevron,
+.collapsed .submenu-item span:last-child {
+  display: none;
+}
+
+.collapsed .sidebar nav {
+  padding: 0 6px;
+}
+
+.collapsed .sidebar-item,
+.collapsed .submenu-item {
+  justify-content: center;
+  padding: 0;
+}
+
+.collapsed .sidebar-item .fa-light {
+  width: auto;
+}
+
+.collapsed .submenu-square {
+  margin: 0;
+}
+
+.period-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 88px;
+  margin: 7px 8px 4px;
+  padding: 12px 14px 10px;
+  background: rgb(255, 255, 255);
+  border: 1px solid rgb(222, 226, 230);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.period-panel label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.period-panel label::before {
+  content: "\f133";
+  font-family: "Font Awesome Light Local";
+  font-size: 16px;
+}
+
+.select-wrap {
+  position: relative;
+  width: min(365px, 100%);
+}
+
+.select-wrap::after {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  width: 0;
+  height: 0;
+  content: "";
+  pointer-events: none;
+  border-top: 5px solid rgb(135, 137, 140);
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  transform: translateY(-35%);
+}
+
+.select-wrap select {
+  width: 100%;
+  height: 28px;
+  padding: 0 30px 0 10px;
+  color: rgb(64, 65, 67);
+  font-size: 12px;
+  background: rgb(255, 255, 255);
+  border: 1px solid rgb(190, 193, 198);
+  border-radius: 4px;
+  outline: none;
+  appearance: none;
+}
+
+.select-wrap select:focus {
+  border-color: rgb(201, 168, 106);
+  box-shadow: 0 0 0 2px rgba(201, 168, 106, 0.16);
+}
+
+.tabs {
+  display: flex;
+  min-height: 34px;
+  padding-top: 3px;
+  border-bottom: 1px solid rgb(207, 207, 207);
+}
+
+.active-tab {
+  align-self: stretch;
+  padding: 6px 12px 7px;
+  color: rgb(31, 31, 31);
+  font-size: 13px;
+  background: rgb(255, 255, 255);
+  border: 1px solid rgb(207, 207, 207);
+  border-bottom: 2px solid rgb(219, 142, 35);
+}
+
+.grade-list {
+  padding: 10px 9px 0;
+}
+
+.course {
+  margin: 0 0 8px;
+  overflow: hidden;
+  border: 1px solid var(--soft-line);
+  border-radius: 9px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.course-heading {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  gap: 6px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  background: var(--course);
+  border-bottom: 1px solid var(--soft-line);
+}
+
+.course-name {
+  font-weight: 400;
+}
+
+.separator {
+  margin: 0 2px;
+  font-size: 14px;
+}
+
+.average-pill,
+.letter-pill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 47px;
+  height: 18px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  border-radius: 10px;
+}
+
+.average-pill {
+  color: rgb(45, 102, 54);
+  background: rgb(237, 248, 239);
+  border: 1px solid rgb(206, 232, 210);
+}
+
+.letter-pill {
+  color: rgb(49, 82, 130);
+  background: rgb(239, 246, 255);
+  border: 1px solid rgb(204, 222, 246);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  height: 27px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  height: 35px;
+  background: rgb(249, 249, 249);
+}
+
+th:first-child,
+td:first-child {
+  width: 30%;
+  text-align: left;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+  width: 15%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+  width: 20%;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+  width: 20%;
+}
+
+th:last-child,
+td:last-child {
+  width: 15%;
+  border-right: 0;
+}
+
+.notes {
+  position: relative;
+  margin: 47px 9px 42px;
+  padding: 19px 48px 20px;
+  color: rgb(43, 43, 43);
+  font-size: 11px;
+  line-height: 1.55;
+  background: rgb(255, 255, 255);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.notes-close {
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  padding: 0;
+  color: rgb(244, 47, 62);
+  font-size: 21px;
+  line-height: 21px;
+  background: transparent;
+  border: 0;
+}
+
+.notes h2 {
+  margin: 0 0 13px;
+  font-size: 11px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.notes h3 {
+  margin: 11px 0 5px;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.notes h3:first-of-type {
+  color: rgb(255, 34, 34);
+}
+
+.notes ol {
+  margin: 0;
+  padding-left: 19px;
+}
+
+.empty-state {
+  padding: 50px 20px;
+  color: rgb(106, 111, 117);
+  text-align: center;
+  border: 1px solid var(--line);
+}
+
+.session-bar {
+  position: fixed;
+  z-index: 60;
+  right: 0;
+  bottom: 0;
+  left: var(--sidebar-width);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 30px;
+  padding-right: 12px;
+  color: rgb(102, 122, 143);
+  font-size: 11px;
+  background: var(--page);
+  border-top: 1px solid rgb(216, 222, 228);
+  transition: left 180ms ease;
+}
+
+.session-bar span:first-child {
+  font-size: 12px;
+}
+
+.collapsed .session-bar {
+  left: 52px;
+}
+
+@media (max-width: 1200px) {
+  .profile-chip {
+    min-width: 0;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .profile-chip img {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --topbar-height: 60px;
+  }
+
+  .topbar {
+    padding: 0 13px;
+  }
+
+  .menu-button {
+    margin-right: 15px;
+  }
+
+  .university-name,
+  .top-actions {
+    display: none;
+  }
+
+  .top-semester {
+    min-width: 0;
+    margin-left: 0;
+    font-size: 15px;
+  }
+
+  .sidebar,
+  .expanded .sidebar {
+    width: 52px;
+  }
+
+  .content,
+  .expanded .content {
+    margin-left: 52px;
+  }
+
+  .university-logo {
+    width: 40px;
+    height: 40px;
+    margin-top: 10px;
+  }
+
+  .system-title,
+  .menu-search,
+  .menu-group-title,
+  .menu-label,
+  .menu-chevron,
+  .submenu-item span:last-child {
+    display: none;
+  }
+
+  .sidebar nav {
+    padding: 0 6px;
+  }
+
+  .sidebar-item,
+  .submenu-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar-item .fa-light {
+    width: auto;
+  }
+
+  .submenu-square {
+    margin: 0;
+  }
+
+  .session-bar,
+  .expanded .session-bar {
+    left: 52px;
+  }
+
+  .course-heading {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .period-panel {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .grade-list {
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  .notes {
+    padding: 20px;
+  }
+}
